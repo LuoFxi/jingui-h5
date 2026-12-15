@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金桂 · 一缕秋香</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --cream-2:#F5EFE2;
+    --ink:#2B332A;
+    --ink-soft:#616A5B;
+    --gold:#C39A3E;
+    --gold-deep:#8C6A22;
+    --gold-l:#E3C069;
+    --line:rgba(43,51,42,.12);
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(80% 50% at 50% -10%, rgba(227,192,105,.20), transparent 70%),
+      radial-gradient(60% 40% at 100% 100%, rgba(195,154,62,.10), transparent 70%);
+  }
+  #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  main{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:0 26px}
+
+  /* ===== 通用排版 ===== */
+  .kicker{
+    font-family:var(--sans);font-size:10px;letter-spacing:.34em;
+    color:var(--gold-deep);text-transform:uppercase;
+  }
+  h2{
+    font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.5;
+    letter-spacing:.06em;margin:10px 0 0;
+  }
+  h2 em{font-style:normal;color:var(--gold)}
+  p{margin:0}
+  .lead{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2.1;margin-top:18px}
+  .sec{padding:86px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+  /* ===== 入场动画 ===== */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== HERO ===== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
+  .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(66px,20vw,104px);
+    line-height:1;letter-spacing:.10em;margin:20px 0 0;
+    opacity:0;animation:fadeUp 1.2s .35s forwards;
+    background:linear-gradient(180deg,#3A4433 0%,#6E7A5E 55%,#C39A3E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    font-family:var(--serif);font-size:16px;letter-spacing:.16em;color:var(--ink-soft);
+    margin-top:18px;opacity:0;animation:fadeUp 1.2s .6s forwards;
+  }
+  .hero .sub span{color:var(--gold-deep)}
+  .hero .hint{
+    margin-top:auto;display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;color:var(--gold-deep);
+    opacity:0;animation:fadeIn 1.4s 1.5s forwards;
+  }
+  .hint-bar{width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);animation:breathe 2.6s ease-in-out infinite}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes breathe{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:52px;background:linear-gradient(180deg,transparent,var(--gold));opacity:.6}
+
+  /* ===== 档案数字 ===== */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+  .stat{
+    border:1px solid var(--line);border-radius:2px;padding:20px 18px 18px;
+    background:rgba(255,255,255,.42);backdrop-filter:blur(2px);
+    transition:border-color .4s,transform .4s;
+  }
+  .stat:active{transform:scale(.985);border-color:rgba(195,154,62,.55)}
+  .stat .num{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--gold-deep);line-height:1.2;display:block}
+  .stat .num small{font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.05em}
+  .stat .cap{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft);margin-top:8px}
+
+  .meta-list{margin-top:26px;border-top:1px solid var(--line)}
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .meta-row .k{color:var(--ink-soft);letter-spacing:.14em;font-size:11px;flex:0 0 auto}
+  .meta-row .v{font-family:var(--serif);text-align:right;letter-spacing:.03em}
+
+  /* ===== 形态热点 ===== */
+  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .figure img{display:block;width:100%;height:auto;filter:saturate(.94) contrast(1.02)}
+  .figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(43,51,42,.14);pointer-events:none}
+  .dot{
+    position:absolute;width:26px;height:26px;border-radius:50%;
+    background:transparent;border:1px solid rgba(255,255,255,.9);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    transition:transform .35s;
+  }
+  .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFF8E6;box-shadow:0 0 0 2px rgba(195,154,62,.55)}
+  .dot::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.5);animation:pulse 2.6s infinite;
+  }
+  .dot.active{transform:scale(1.18)}
+  .dot.active::before{background:var(--gold-l)}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+  .note{
+    margin-top:16px;min-height:74px;
+    border-left:1px solid var(--gold);padding:2px 0 2px 16px;
+  }
+  .note .nt{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--ink)}
+  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.95;margin-top:6px}
+  .fade-swap{animation:swapIn .5s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== 品系切换 ===== */
+  .tabs{display:flex;gap:0;margin-top:26px;border-bottom:1px solid var(--line)}
+  .tab{
+    flex:1;background:none;border:0;padding:12px 0 14px;cursor:pointer;
+    font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink-soft);
+    position:relative;transition:color .3s;
+  }
+  .tab span{display:block;font-size:9px;letter-spacing:.18em;margin-top:3px;opacity:.55;font-family:var(--sans)}
+  .tab::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .tab.on{color:var(--gold-deep)}
+  .tab.on::after{transform:scaleX(1)}
+  .panel{margin-top:26px}
+  .swatch{
+    height:78px;border-radius:2px;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:12px 14px;
+    transition:background 1s ease;
+  }
+  .swatch .sw-t{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:rgba(43,51,42,.62)}
+  .swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 60%)}
+  .rows{margin-top:20px;display:grid;gap:14px}
+  .row .rl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--ink-soft)}
+  .row .rl b{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:.02em;font-size:12px}
+  .bar{height:3px;background:rgba(43,51,42,.1);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-l),var(--gold-deep));width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .panel .txt{font-size:12.5px;color:var(--ink-soft);line-height:2;margin-top:18px}
+
+  /* ===== 品种滚动 ===== */
+  .chips{display:flex;gap:10px;overflow-x:auto;margin-top:24px;padding-bottom:8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);padding:9px 16px;border-radius:40px;
+    font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:var(--ink);
+    background:rgba(255,255,255,.4);white-space:nowrap;transition:border-color .3s,background .3s,color .3s;
+  }
+  .chip.on{border-color:var(--gold);background:rgba(195,154,62,.1);color:var(--gold-deep)}
+  .chip-tip{font-size:11.5px;color:var(--gold-deep);letter-spacing:.1em;margin-top:10px;min-height:20px}
+
+  /* ===== 树 ===== */
+  .collage{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:26px;align-items:end}
+  .collage figure{margin:0;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .collage img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .collage figure:first-child img{aspect-ratio:3/4}
+  .collage figure:last-child img{aspect-ratio:3/4.4}
+  .quote{font-family:var(--serif);font-size:17px;line-height:2;letter-spacing:.05em;margin-top:26px;color:var(--ink)}
+  .quote span{color:var(--gold-deep)}
+  .places{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
+  .places i{font-style:normal;color:var(--gold)}
+
+  /* ===== 用途手风琴 ===== */
+  .use{margin-top:22px;border-top:1px solid var(--line)}
+  .use-item{border-bottom:1px solid var(--line)}
+  .use-head{
+    width:100%;background:none;border:0;padding:18px 0;display:flex;align-items:center;gap:14px;
+    cursor:pointer;text-align:left;color:var(--ink);
+  }
+  .use-head .idx{font-family:var(--serif);font-size:11px;color:var(--gold);letter-spacing:.1em;flex:0 0 auto}
+  .use-head .nm{font-family:var(--serif);font-size:16px;letter-spacing:.1em;flex:1}
+  .use-head .nm span{display:block;font-size:10px;letter-spacing:.18em;color:var(--ink-soft);font-family:var(--sans);margin-top:2px}
+  .use-head .pm{width:12px;height:12px;position:relative;flex:0 0 auto}
+  .use-head .pm::before,.use-head .pm::after{content:"";position:absolute;background:var(--gold-deep);transition:transform .4s,opacity .4s}
+  .use-head .pm::before{left:0;right:0;top:5.5px;height:1px}
+  .use-head .pm::after{top:0;bottom:0;left:5.5px;width:1px}
+  .use-item.open .pm::after{transform:scaleY(0)}
+  .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+  .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
+
+  /* ===== 文化 ===== */
+  .culture{text-align:center;padding:96px 0}
+  .culture .big{
+    font-family:var(--serif);font-size:clamp(34px,11vw,46px);letter-spacing:.22em;
+    color:var(--ink);line-height:1.6;margin:22px 0 0;
+  }
+  .culture .big span{color:var(--gold);}
+  .culture .desc{font-size:12.5px;color:var(--ink-soft);line-height:2.1;max-width:420px;margin:20px auto 0;letter-spacing:.04em}
+
+  /* ===== 页脚 ===== */
+  footer{padding:0 0 54px;text-align:center}
+  footer .fl{font-size:10.5px;color:rgba(43,51,42,.42);letter-spacing:.14em;line-height:2.2}
+  footer .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.6;margin:26px auto}
+
+  /* ===== 香气小提示 ===== */
+  .toast{
+    position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);
+    background:rgba(43,51,42,.92);color:#F7F1E2;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.14em;padding:11px 20px;border-radius:40px;
+    opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:9;white-space:nowrap;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (min-width:700px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    h2{font-size:27px}
+    .sec{padding:104px 0}
+  }
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+<div class="toast" id="toast">桂花落了一肩</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="kicker">OSMANTHUS FRAGRANS</div>
+    <h1>金桂</h1>
+    <div class="sub">秋天最不讲道理的<span>一缕香</span></div>
+    <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 让花落下来</span></div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Profile · 档案</div>
+      <h2>不是所有桂花，<br>都叫得出<em>「金」</em>这个字</h2>
+      <p class="lead">金桂不是独立物种，而是桂花（木犀）四大品种群之一。园林学家按花色与开花习性，把桂花分成金桂、银桂、丹桂、四季桂四群——金桂，正是花色最"金"、香气最浓的那一支。</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="num" data-count="9" data-suffix="">9<small>月上旬</small></span><span class="cap">始花 · 花期约半月</span></div>
+      <div class="stat"><span class="num">最浓<small>四大品系</small></span><span class="cap">香气等级</span></div>
+      <div class="stat"><span class="num">4<small>裂</small></span><span class="cap">花冠裂片 · 花径 6–10mm</span></div>
+      <div class="stat"><span class="num">5<small>米上下</small></span><span class="cap">常绿小乔木 · 树冠圆球</span></div>
+    </div>
+
+    <div class="meta-list reveal">
+      <div class="meta-row"><span class="k">学名</span><span class="v">Osmanthus fragrans ‘Luteus’</span></div>
+      <div class="meta-row"><span class="k">家族</span><span class="v">木犀科 · 木犀属 · 金桂品种群</span></div>
+      <div class="meta-row"><span class="k">寓意</span><span class="v">蟾宫折桂 · 团圆 · 贵气自来</span></div>
+      <div class="meta-row"><span class="k">结果</span><span class="v">多数品种子房退化，花后不结实</span></div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Anatomy · 形态</div>
+      <h2>四个细节，<em>认出</em>一株金桂</h2>
+      <p class="lead">金桂的辨识度不在"大"，而在"密"与"亮"——花挤在叶腋里成串爆开，叶子厚得像上了层清漆。</p>
+    </div>
+
+    <div class="figure reveal" id="figure">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W4yzbho3toHvzpx7uaKcY0Svn3f" alt="金桂花特写，金黄色小花成簇开在叶腋">
+      <button class="dot active" data-i="0" style="left:62%;top:46%" aria-label="花"></button>
+      <button class="dot" data-i="1" style="left:19%;top:26%" aria-label="叶"></button>
+      <button class="dot" data-i="2" style="left:44%;top:74%" aria-label="枝"></button>
+      <button class="dot" data-i="3" style="left:84%;top:76%" aria-label="冠"></button>
+    </div>
+
+    <div class="note reveal">
+      <div class="nt" id="nt">花 · 叶腋里的小金粒</div>
+      <div class="nd" id="nd">花极小，簇生于叶腋，花冠合瓣四裂、裂片略不齐；花径约 6–10 毫米，初开嫩黄，之后转成金黄。香气浓到可以在秋风里"看见"。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、四品系 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Groups · 品系</div>
+      <h2>秋风一起，<em>四种黄</em>各站各的队</h2>
+      <p class="lead">点开对比，看它们的花色、香气与花期怎么排座次。</p>
+    </div>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-k="jin">金桂<span>LUTEUS</span></button>
+      <button class="tab" data-k="yin">银桂<span>ALBUS</span></button>
+      <button class="tab" data-k="dan">丹桂<span>AURANTIACUS</span></button>
+      <button class="tab" data-k="siji">四季桂<span>SIJI</span></button>
+    </div>
+
+    <div class="panel reveal" id="panel">
+      <div class="swatch" id="swatch" style="background:linear-gradient(135deg,#F3D257,#D9A215 60%,#C08C10)"><span class="sw-t" id="swt">柠檬黄 → 金黄</span></div>
+      <div class="rows">
+        <div class="row"><div class="rl"><span>香气浓度</span><b id="smellTxt">极浓 · 可"醉人"</b></div><div class="bar"><i id="barSmell"></i></div></div>
+        <div class="row"><div class="rl"><span>观赏亮度</span><b id="brightTxt">金黄醒目</b></div><div class="bar"><i id="barBright"></i></div></div>
+      </div>
+      <div class="txt" id="ptxt">9 月上旬始花，花期约半月；花色由嫩黄转金黄，是四群里香气最浓的一支。常见品种有大花金桂、潢川金桂、晚金桂、圆叶金桂、咸宁晚桂等。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、品种 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Cultivars · 名号</div>
+      <h2>一棵金桂，<em>十几种</em>名字</h2>
+      <p class="lead">长期自然变异与人工选育，让金桂家族枝繁叶茂。滑动看看这些名字，点一点有解释。</p>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip on" data-tip="花色金黄、花朵大，花冠直径可达 7–10 毫米，开花密集。">大花金桂</button>
+      <button class="chip" data-tip="河南潢川的当家品种，也是国家地理标志产品，树势强健、香气浓。">潢川金桂</button>
+      <button class="chip" data-tip="花期偏晚，能接住第一波桂花之后的秋光。">晚金桂</button>
+      <button class="chip" data-tip="叶片较圆，树冠匀称，园林里很常见。">圆叶金桂</button>
+      <button class="chip" data-tip="湖北咸宁一带选出，咸宁被称作桂花之乡。">咸宁晚桂</button>
+      <button class="chip" data-tip="树冠紧凑成球形，适合庭院孤植。">球桂</button>
+      <button class="chip" data-tip="叶形狭长似柳，江南老园子里常见。">柳叶苏桂</button>
+      <button class="chip" data-tip="枝干挺拔如狮，树形很有气势。">金师桂</button>
+      <button class="chip" data-tip="叶片边缘波状起伏，叶面油亮。">波叶金桂</button>
+      <button class="chip" data-tip="叶大而阔，叶色浓绿，遮荫效果好。">大叶黄</button>
+    </div>
+    <div class="chip-tip" id="chipTip">大花金桂 · 花色金黄、花朵大，花冠直径可达 7–10 毫米，开花密集。</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、一棵树 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">In the Yard · 树下</div>
+      <h2>十月，桂花把整条巷子<em>泡进糖水</em>里</h2>
+    </div>
+    <div class="collage reveal">
+      <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MXtpb6dg4owmhwxPmsQcQHtjn0R" alt="庭院里一棵开满金桂的老树"></figure>
+      <figure><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RLtwbSzDxoGUIfxTvKxcYSnPnBi" alt="满树金黄的桂花"></figure>
+    </div>
+    <p class="quote reveal">它长得慢，根也老实，不拱地、不张扬；<br>一年到头只做一件事——<span>在秋天，把香气还给院子。</span></p>
+    <div class="places reveal">
+      <span><i>·</i> 杭州 满觉陇</span><span><i>·</i> 苏州 光福</span><span><i>·</i> 湖北 咸宁</span><span><i>·</i> 广西 桂林</span><span><i>·</i> 河南 潢川</span>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 六、用途 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">On the Table · 入馔</div>
+      <h2>把一整个秋天，<em>封进罐子</em></h2>
+      <p class="lead">金桂可食、可饮、可入药，也是高级香水的原料。三种最日常的归宿，点开看。</p>
+    </div>
+
+    <div class="use reveal" id="use">
+      <div class="use-item open">
+        <button class="use-head"><span class="idx">01</span><span class="nm">桂花茶<span>TEA</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">鲜花阴干后与绿茶、乌龙同窨，或直接单泡。水温 85℃ 左右，一杯投三五朵即可，香气清透不苦。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">02</span><span class="nm">桂花糕<span>CAKE</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">糯米粉与糖桂花同蒸，出锅时撒一层干桂花。江南叫"桂花条头糕""酒酿桂花糕"，甜糯里带一点花香的回甘。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">03</span><span class="nm">桂花酒 & 糖桂花<span>WINE</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">鲜桂花拌白糖层层压实，腌成糖桂花，能存一整年；或以米酒浸泡月余，得一杯清甜的桂花酿。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">04</span><span class="nm">精油与香料<span>SCENT</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">桂花净油昂贵，是高级香水与化妆品的原料；花、叶、根在传统药用中也各有其用。</div></div>
+      </div>
+    </div>
+
+    <div class="figure reveal" style="margin-top:26px">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LUdxbw7QTo9ylhxgLAucEro3npm" alt="桂花茶与桂花糕">
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 七、文化 ===== -->
+  <section class="culture">
+    <div class="reveal">
+      <div class="kicker">In Culture · 意象</div>
+      <div class="big">蟾宫<span>折桂</span></div>
+      <p class="desc">古人以"折桂"喻登科及第、事业精进；桂冠加身，是至高的荣誉。桂又与"贵"同音，于是庭院里种一棵桂树，成了最安静的一种祈愿——贵气自来，不必声张。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="dot-sep"></div>
+    <div class="fl">
+      资料出处 · 国际木犀（桂花）属植物栽培品种登录中心 / 北京市园林绿化局 / 安徽林业职业技术学院<br>
+      图片 · 网络实景照片，仅作科普示意
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 花瓣 canvas ===== */
+  var cv = document.getElementById('petals');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var petals = [];
+  var bursts = [];
+
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    petals = [];
+    var n = W < 520 ? 16 : 26;
+    for (var i = 0; i < n; i++){
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 2.4 + Math.random() * 3.2,
+        vy: 0.18 + Math.random() * 0.5,
+        vx: -0.15 + Math.random() * 0.3,
+        a: Math.random() * Math.PI * 2,
+        va: (-0.4 + Math.random() * 0.8) * 0.01,
+        o: 0.18 + Math.random() * 0.35
+      });
+    }
+  }
+  function flower(x, y, r, a, alpha){
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = 'rgba(214,164,52,' + alpha + ')';
+    for (var k = 0; k < 4; k++){
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.62, r * 0.42, r * 0.66, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.rotate(Math.PI / 2);
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(240,205,120,' + Math.min(1, alpha + .15) + ')';
+    ctx.fill();
+    ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < petals.length; i++){
+      var p = petals[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.25; p.a += p.va;
+      if (p.y > H + 20){ p.y = -20; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+      flower(p.x, p.y, p.r, p.a, p.o);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--){
+      var b = bursts[j];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.045; b.a += b.va; b.life -= 0.012;
+      if (b.life <= 0){ bursts.splice(j, 1); continue; }
+      flower(b.x, b.y, b.r, b.a, Math.max(0, b.life) * 0.85);
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) loop(); else { loop = function(){}; }
+
+  /* ===== 点击落花 + 香气提示 ===== */
+  var toast = document.getElementById('toast');
+  var lines = ['桂花落了一肩','香得有点不讲道理','这是九月的味道','再来一点，凑近些闻'];
+  var toastTimer;
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 14; i++){
+      bursts.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 3.4,
+        vy: -1 - Math.random() * 2.6,
+        r: 2.6 + Math.random() * 3.4,
+        a: Math.random() * 6.28,
+        va: (Math.random() - 0.5) * 0.16,
+        life: 0.75 + Math.random() * 0.5
+      });
+    }
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button, a, .chips')) return;
+    burst(e.clientX, e.clientY);
+    toast.textContent = lines[Math.floor(Math.random() * lines.length)];
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  });
+
+  /* ===== 滚动入场 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 形态热点 ===== */
+  var data = [
+    ['花 · 叶腋里的小金粒', '花极小，簇生于叶腋，花冠合瓣四裂、裂片略不齐；花径约 6–10 毫米，初开嫩黄，之后转成金黄。香气浓到仿佛能在秋风里"看见"。'],
+    ['叶 · 厚得像上了层清漆', '革质，深绿而有光泽，椭圆形；叶面不太平整，叶缘微波曲、反卷明显，多为全缘，只在先端偶有锯齿。'],
+    ['枝 · 挺拔而紧密', '树势强健，枝条挺拔紧密；树皮灰色，皮孔圆或椭圆形，春梢粗壮。'],
+    ['冠 · 一只圆球', '常绿小乔木，树冠圆球形，高可达 5 米上下；枝叶繁密，四季常青而不落叶。']
+  ];
+  var dots = document.querySelectorAll('.dot');
+  var nt = document.getElementById('nt'), nd = document.getElementById('nd');
+  dots.forEach(function(d){
+    d.addEventListener('click', function(e){
+      e.stopPropagation();
+      dots.forEach(function(x){ x.classList.remove('active'); });
+      d.classList.add('active');
+      var it = data[+d.dataset.i];
+      nt.textContent = it[0]; nd.textContent = it[1];
+      nt.classList.remove('fade-swap'); nd.classList.remove('fade-swap');
+      void nt.offsetWidth;
+      nt.classList.add('fade-swap'); nd.classList.add('fade-swap');
+    });
+  });
+
+  /* ===== 四品系 ===== */
+  var groups = {
+    jin: {
+      bg: 'linear-gradient(135deg,#F3D257,#D9A215 60%,#C08C10)', name: '柠檬黄 → 金黄',
+      smell: [92, '极浓 · 可"醉人"'], bright: [88, '金黄醒目'],
+      txt: '9 月上旬始花，花期约半月；花色由嫩黄转金黄，是四群里香气最浓的一支。常见品种有大花金桂、潢川金桂、晚金桂、圆叶金桂、咸宁晚桂等。'
+    },
+    yin: {
+      bg: 'linear-gradient(135deg,#FBF6E6,#EADFC0 60%,#D9C9A0)', name: '乳白 · 淡黄',
+      smell: [66, '清甜 · 清而不烈'], bright: [48, '素净含蓄'],
+      txt: '花色浅，含银白、乳白、绿白、淡黄等"白绿"底色；花期 8—11 月，与金桂大致同期，香气清甜而不冲。'
+    },
+    dan: {
+      bg: 'linear-gradient(135deg,#E88A4B,#CE5A28 55%,#A83E1A)', name: '橙黄 → 橙红',
+      smell: [58, '偏淡 · 以艳取胜'], bright: [97, '最上镜的一支'],
+      txt: '花色最深，从浅橙黄到橙红；花期略晚于金桂，通常 9 月下旬到 10 月，是观赏性最强的一支，香气反而不及金桂。'
+    },
+    siji: {
+      bg: 'linear-gradient(135deg,#FBF3CE,#EEE3AE 60%,#DCCF92)', name: '淡黄 · 四季零星',
+      smell: [34, '清淡 · 若有似无'], bright: [40, '细碎低调'],
+      txt: '植株较矮、常丛生，叶片二型；一年可多次零星开花，秋季最盛，花量小而香气最淡，胜在"月月见花"。'
+    }
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var swatch = document.getElementById('swatch'), swt = document.getElementById('swt');
+  var barSmell = document.getElementById('barSmell'), barBright = document.getElementById('barBright');
+  var smellTxt = document.getElementById('smellTxt'), brightTxt = document.getElementById('brightTxt');
+  var ptxt = document.getElementById('ptxt');
+  function paintGroup(k, animate){
+    var g = groups[k];
+    swatch.style.background = g.bg;
+    swt.textContent = g.name;
+    smellTxt.textContent = g.smell[1];
+    brightTxt.textContent = g.bright[1];
+    ptxt.textContent = g.txt;
+    if (animate){
+      barSmell.style.width = '0%'; barBright.style.width = '0%';
+      setTimeout(function(){
+        barSmell.style.width = g.smell[0] + '%';
+        barBright.style.width = g.bright[0] + '%';
+      }, 60);
+    } else {
+      barSmell.style.width = g.smell[0] + '%';
+      barBright.style.width = g.bright[0] + '%';
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      paintGroup(t.dataset.k, true);
+    });
+  });
+  var panelSeen = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ paintGroup('jin', true); panelSeen.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  panelSeen.observe(document.getElementById('panel'));
+
+  /* ===== 品种 chips ===== */
+  var chips = document.querySelectorAll('.chip');
+  var chipTip = document.getElementById('chipTip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      chipTip.textContent = c.textContent + ' · ' + c.dataset.tip;
+    });
+  });
+
+  /* ===== 手风琴 ===== */
+  document.querySelectorAll('.use-item').forEach(function(item){
+    var head = item.querySelector('.use-head');
+    var body = item.querySelector('.use-body');
+    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
+    head.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.use-item').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.use-body').style.maxHeight = '0px';
+      });
+      if (!isOpen){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ===== 图片轻微视差 ===== */
+  if (!reduce){
+    var figs = document.querySelectorAll('.collage img');
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        figs.forEach(function(img){
+          var r = img.getBoundingClientRect();
+          var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          img.style.transform = 'scale(1.06) translateY(' + (p * -12).toFixed(1) + 'px)';
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
